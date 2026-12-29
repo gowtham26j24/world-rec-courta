@@ -1,6 +1,7 @@
-# Source-Code/
+# SkillFlow
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+SkillFlow is a Flutter app for guided learning and skill development.
+The source lives in this folder.
 
 ```powershell
 cd Source-Code
@@ -10,11 +11,4 @@ flutter run            # Android device / emulator
 flutter build apk --release
 ```
 
-## Starting a new project here
-
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
 

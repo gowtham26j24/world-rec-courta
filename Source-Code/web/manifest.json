@@ -1,11 +1,11 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "SkillFlow",
+    "short_name": "SkillFlow",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "SkillFlow - a guided learning and skill development app.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
