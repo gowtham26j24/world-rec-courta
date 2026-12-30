@@ -19,7 +19,7 @@ courta/
 │   │   ├── constants/
 │   │   │   └── app_constants.dart        # App metadata, breakpoints, spacing, radii
 │   │   ├── routes/
-│   │   │   └── app_routes.dart           # Named routes & smooth fade transitions
+│   │   │   └── app_routes.dart           # Named routes & smooth transitions
 │   │   ├── theme/
 │   │   │   ├── app_colors.dart           # Brand & semantic color tokens
 │   │   │   ├── app_text_styles.dart      # Material 3 typography scale
@@ -40,16 +40,24 @@ courta/
 │   │   │   └── presentation/
 │   │   │       └── screens/
 │   │   │           └── onboarding_screen.dart    # 3-page onboarding flow
-│   │   └── home/
+│   │   ├── home/
+│   │   │   ├── data/
+│   │   │   │   └── home_data.dart                # Shortcuts & search index
+│   │   │   └── presentation/
+│   │   │       └── screens/
+│   │   │           └── home_screen.dart          # Welcome, search, categories, shortcuts
+│   │   └── learning/
+│   │       ├── data/
+│   │       │   └── learning_sections.dart        # Module & topic definitions
 │   │       └── presentation/
 │   │           └── screens/
-│   │               └── home_screen.dart          # Adaptive navigation shell
+│   │               └── learning_section_screen.dart # Shared destination screen & preview sheet
 │   └── shared/
 │       └── widgets/
 │           ├── brand_logo.dart                   # Courta mark & wordmark
 │           └── responsive_container.dart         # Max-width centered wrapper
 └── test/
-    └── widget_test.dart                  # Splash, onboarding, responsive & theme tests
+    └── widget_test.dart                  # Splash, onboarding, home, search & route tests
 ```
 
 ## Navigation Flow
@@ -58,21 +66,27 @@ courta/
 | --- | --- | --- |
 | `/` | `SplashScreen` | Animated brand logo, name, tagline, progress bar, and pulsing dots loader |
 | `/onboarding` | `OnboardingScreen` | 3-page walkthrough (Court Terms, Legal Awareness, Learning Activities) with working **Next**, **Back**, **Skip**, and **Get Started** actions |
-| `/home` | `HomeScreen` | Adaptive main shell; replaces splash/onboarding so back navigation does not revisit them |
+| `/home` | `HomeScreen` | Welcome header, live search bar, category cards, learning shortcuts, and adaptive tabs (Home, Glossary, Quizzes, Saved) |
+| `/glossary` | `LearningSectionScreen` | Court terms glossary with optional search query highlighting |
+| `/awareness` | `LearningSectionScreen` | Legal awareness guides and citizen rights summaries |
+| `/quizzes` | `LearningSectionScreen` | Practice quizzes and challenge previews |
+| `/scenarios` | `LearningSectionScreen` | Step-by-step real-world case scenarios |
+| `/saved` | `LearningSectionScreen` | Bookmarked court terms and guides |
 
 ## Features Added
 
 - **Prompt 1**: Project scaffolding (`courta`), clean modular architecture, Material 3 light/dark theme, responsive layout shell, and setup documentation.
 - **Prompt 2**: Animated splash screen featuring the Courta logo with glow pulse, brand wordmark, tagline, linear progress bar + staggered dot loader, and fade-transition replacement navigation.
 - **Prompt 3**: Three-page responsive onboarding flow explaining **Master Court Terms**, **Build Legal Awareness**, and **Learning Activities** with animated page indicators and working **Next**, **Previous**, **Skip**, and **Get Started** buttons.
+- **Prompt 4**: Redesigned Home screen with welcome banner, live-filtering search bar, responsive **Categories** grid, **Learning Shortcuts**, quick-tour replay, and connected navigation for every button and tab to its dedicated screen.
 
 ## Responsive Breakpoints
 
-| Category | Width | Navigation | Grid Columns |
+| Category | Width | Navigation | Category Columns |
 | --- | --- | --- | --- |
-| Mobile | `< 600px` | Bottom `NavigationBar` | 1 |
+| Mobile | `< 600px` | Bottom `NavigationBar` | 2 (1 on `< 340px`) |
 | Tablet | `600px – 1023px` | Compact `NavigationRail` | 2 |
-| Desktop | `>= 1024px` | Extended `NavigationRail` | 3 |
+| Desktop | `>= 1024px` | Extended `NavigationRail` | 4 |
 
 ## Prerequisites
 

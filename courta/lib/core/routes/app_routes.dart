@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/learning/data/learning_sections.dart';
+import '../../features/learning/presentation/screens/learning_section_screen.dart';
 import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 
@@ -11,13 +13,22 @@ class AppRoutes {
   static const String splash = '/';
   static const String onboarding = '/onboarding';
   static const String home = '/home';
+  static const String glossary = '/glossary';
+  static const String awareness = '/awareness';
+  static const String quizzes = '/quizzes';
+  static const String scenarios = '/scenarios';
+  static const String saved = '/saved';
 
-  /// Builds routes with smooth fade transitions and forwards theme controls.
+  /// Builds routes with smooth transitions and forwards theme controls.
   static Route<dynamic> onGenerateRoute(
     RouteSettings settings, {
     required ThemeMode themeMode,
     required VoidCallback onToggleTheme,
   }) {
+    final queryArg = settings.arguments is String
+        ? settings.arguments as String
+        : null;
+
     switch (settings.name) {
       case onboarding:
         return _fadeRoute(
@@ -30,6 +41,46 @@ class AppRoutes {
           builder: (_) => HomeScreen(
             themeMode: themeMode,
             onToggleTheme: onToggleTheme,
+          ),
+        );
+      case glossary:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => LearningSectionScreen(
+            section: glossarySection,
+            highlightedQuery: queryArg,
+          ),
+        );
+      case awareness:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => LearningSectionScreen(
+            section: awarenessSection,
+            highlightedQuery: queryArg,
+          ),
+        );
+      case quizzes:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => LearningSectionScreen(
+            section: quizzesSection,
+            highlightedQuery: queryArg,
+          ),
+        );
+      case scenarios:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => LearningSectionScreen(
+            section: scenariosSection,
+            highlightedQuery: queryArg,
+          ),
+        );
+      case saved:
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (_) => LearningSectionScreen(
+            section: savedSection,
+            highlightedQuery: queryArg,
           ),
         );
       case splash:
