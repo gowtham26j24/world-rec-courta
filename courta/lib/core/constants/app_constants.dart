@@ -3,7 +3,8 @@ class AppConstants {
   AppConstants._();
 
   static const String appName = 'Courta';
-  static const String appTagline = 'Clean, fast, and built to scale.';
+  static const String appTagline =
+      'Learn court terms, build legal awareness.';
   static const String appVersion = '1.0.0';
 
   // Responsive breakpoints (logical pixels).

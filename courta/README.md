@@ -1,6 +1,6 @@
 # Courta
 
-Courta is a clean, responsive Flutter application structured for incremental feature growth across mobile, tablet, and desktop platforms.
+Courta is a clean, responsive Flutter application for mastering court terms, building legal awareness, and practicing with interactive learning activities across mobile, tablet, and desktop platforms.
 
 ## Tech Stack
 
@@ -13,37 +13,43 @@ Courta is a clean, responsive Flutter application structured for incremental fea
 ```text
 courta/
 ├── lib/
-│   ├── main.dart                     # Entry point
-│   ├── app.dart                      # Root MaterialApp, routes, and theme mode
+│   ├── main.dart                         # Entry point
+│   ├── app.dart                          # Root MaterialApp, routes, and theme mode
 │   ├── core/
 │   │   ├── constants/
-│   │   │   └── app_constants.dart    # App metadata, breakpoints, spacing, radii
+│   │   │   └── app_constants.dart        # App metadata, breakpoints, spacing, radii
 │   │   ├── routes/
-│   │   │   └── app_routes.dart       # Named routes & smooth fade transitions
+│   │   │   └── app_routes.dart           # Named routes & smooth fade transitions
 │   │   ├── theme/
-│   │   │   ├── app_colors.dart       # Brand & semantic color tokens
-│   │   │   ├── app_text_styles.dart  # Material 3 typography scale
-│   │   │   └── app_theme.dart        # Light & dark ThemeData
+│   │   │   ├── app_colors.dart           # Brand & semantic color tokens
+│   │   │   ├── app_text_styles.dart      # Material 3 typography scale
+│   │   │   └── app_theme.dart            # Light & dark ThemeData
 │   │   └── utils/
-│   │       └── responsive.dart       # Breakpoint helpers & ResponsiveLayout
+│   │       └── responsive.dart           # Breakpoint helpers & ResponsiveLayout
 │   ├── data/
-│   │   ├── models/                   # Data models
-│   │   └── services/                 # API & storage services
+│   │   ├── models/                       # Shared data models
+│   │   └── services/                     # API & storage services
 │   ├── features/
 │   │   ├── splash/
 │   │   │   └── presentation/
 │   │   │       └── screens/
-│   │   │           └── splash_screen.dart # Animated splash screen
+│   │   │           └── splash_screen.dart        # Animated splash screen
+│   │   ├── onboarding/
+│   │   │   ├── data/
+│   │   │   │   └── onboarding_page_data.dart     # Slide content definitions
+│   │   │   └── presentation/
+│   │   │       └── screens/
+│   │   │           └── onboarding_screen.dart    # 3-page onboarding flow
 │   │   └── home/
 │   │       └── presentation/
 │   │           └── screens/
-│   │               └── home_screen.dart   # Adaptive navigation shell
+│   │               └── home_screen.dart          # Adaptive navigation shell
 │   └── shared/
 │       └── widgets/
-│           ├── brand_logo.dart            # Courta mark & wordmark
-│           └── responsive_container.dart  # Max-width centered layout wrapper
+│           ├── brand_logo.dart                   # Courta mark & wordmark
+│           └── responsive_container.dart         # Max-width centered wrapper
 └── test/
-    └── widget_test.dart              # Splash, navigation, responsive & theme tests
+    └── widget_test.dart                  # Splash, onboarding, responsive & theme tests
 ```
 
 ## Navigation Flow
@@ -51,12 +57,14 @@ courta/
 | Route | Screen | Description |
 | --- | --- | --- |
 | `/` | `SplashScreen` | Animated brand logo, name, tagline, progress bar, and pulsing dots loader |
-| `/home` | `HomeScreen` | Adaptive main shell; replaces splash after ~2.4s with a smooth fade transition |
+| `/onboarding` | `OnboardingScreen` | 3-page walkthrough (Court Terms, Legal Awareness, Learning Activities) with working **Next**, **Back**, **Skip**, and **Get Started** actions |
+| `/home` | `HomeScreen` | Adaptive main shell; replaces splash/onboarding so back navigation does not revisit them |
 
 ## Features Added
 
 - **Prompt 1**: Project scaffolding (`courta`), clean modular architecture, Material 3 light/dark theme, responsive layout shell, and setup documentation.
-- **Prompt 2**: Animated splash screen featuring the Courta logo with glow pulse, brand wordmark, tagline, linear progress bar + staggered dot loader, and fade-transition replacement navigation to `/home`.
+- **Prompt 2**: Animated splash screen featuring the Courta logo with glow pulse, brand wordmark, tagline, linear progress bar + staggered dot loader, and fade-transition replacement navigation.
+- **Prompt 3**: Three-page responsive onboarding flow explaining **Master Court Terms**, **Build Legal Awareness**, and **Learning Activities** with animated page indicators and working **Next**, **Previous**, **Skip**, and **Get Started** buttons.
 
 ## Responsive Breakpoints
 

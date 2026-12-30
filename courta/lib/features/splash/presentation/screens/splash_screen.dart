@@ -13,7 +13,7 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
     this.displayDuration = const Duration(milliseconds: 2400),
-    this.nextRoute = AppRoutes.home,
+    this.nextRoute = AppRoutes.onboarding,
   });
 
   /// Total duration before navigating to [nextRoute].
