@@ -8,6 +8,11 @@ Workspace for the **Courta** Flutter application (located in [`courta/`](courta/
 - **Dart** `3.12.2`
 - **Design System**: Material 3 with responsive light & dark themes
 
+## Progress
+
+- **Prompt 1**: Created `courta` with clean folder structure, professional Material 3 light/dark theme, responsive layout shell, and setup docs.
+- **Prompt 2**: Added an animated splash screen (`SplashScreen`) with the Courta logo, app name, tagline, progress bar + pulsing dots loader, and smooth replacement navigation to `/home`.
+
 ## Quick Setup
 
 ```bash
@@ -16,7 +21,7 @@ flutter pub get
 flutter run
 ```
 
-For full folder structure, responsive breakpoints, prerequisites, and platform commands, see [`courta/README.md`](courta/README.md).
+For full folder structure, navigation flow, responsive breakpoints, prerequisites, and platform commands, see [`courta/README.md`](courta/README.md).
 
 ## Verification
 

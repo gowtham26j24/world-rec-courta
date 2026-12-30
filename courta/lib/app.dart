@@ -30,8 +30,9 @@ class _CourtaAppState extends State<CourtaApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      initialRoute: AppRoutes.home,
-      routes: AppRoutes.buildRoutes(
+      initialRoute: AppRoutes.splash,
+      onGenerateRoute: (settings) => AppRoutes.onGenerateRoute(
+        settings,
         themeMode: _themeMode,
         onToggleTheme: _toggleTheme,
       ),

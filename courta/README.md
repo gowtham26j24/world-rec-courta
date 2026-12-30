@@ -19,7 +19,7 @@ courta/
 │   │   ├── constants/
 │   │   │   └── app_constants.dart    # App metadata, breakpoints, spacing, radii
 │   │   ├── routes/
-│   │   │   └── app_routes.dart       # Named route definitions
+│   │   │   └── app_routes.dart       # Named routes & smooth fade transitions
 │   │   ├── theme/
 │   │   │   ├── app_colors.dart       # Brand & semantic color tokens
 │   │   │   ├── app_text_styles.dart  # Material 3 typography scale
@@ -30,17 +30,33 @@ courta/
 │   │   ├── models/                   # Data models
 │   │   └── services/                 # API & storage services
 │   ├── features/
+│   │   ├── splash/
+│   │   │   └── presentation/
+│   │   │       └── screens/
+│   │   │           └── splash_screen.dart # Animated splash screen
 │   │   └── home/
 │   │       └── presentation/
 │   │           └── screens/
-│   │               └── home_screen.dart  # Adaptive navigation shell
+│   │               └── home_screen.dart   # Adaptive navigation shell
 │   └── shared/
 │       └── widgets/
-│           ├── brand_logo.dart           # Courta mark & wordmark
-│           └── responsive_container.dart # Max-width centered layout wrapper
+│           ├── brand_logo.dart            # Courta mark & wordmark
+│           └── responsive_container.dart  # Max-width centered layout wrapper
 └── test/
-    └── widget_test.dart              # Responsive layout & theme toggle tests
+    └── widget_test.dart              # Splash, navigation, responsive & theme tests
 ```
+
+## Navigation Flow
+
+| Route | Screen | Description |
+| --- | --- | --- |
+| `/` | `SplashScreen` | Animated brand logo, name, tagline, progress bar, and pulsing dots loader |
+| `/home` | `HomeScreen` | Adaptive main shell; replaces splash after ~2.4s with a smooth fade transition |
+
+## Features Added
+
+- **Prompt 1**: Project scaffolding (`courta`), clean modular architecture, Material 3 light/dark theme, responsive layout shell, and setup documentation.
+- **Prompt 2**: Animated splash screen featuring the Courta logo with glow pulse, brand wordmark, tagline, linear progress bar + staggered dot loader, and fade-transition replacement navigation to `/home`.
 
 ## Responsive Breakpoints
 
